@@ -132,7 +132,7 @@
       justify-content: space-between;
       gap: 40px;
     }
-
+    
     .hero-text { flex: 1; }
 
     .badge-status {
@@ -737,7 +737,7 @@
       </div>
 
       <div class="hero-photo">
-        <img src="profile-photo.jpeg" alt="Grace Yesica Simanjuntak" />
+        <img src="Foto Formal.jpeg" alt="Grace Yesica Simanjuntak" />
       </div>
     </section>
 
@@ -764,15 +764,12 @@
           </div>
 
           <div class="card-body">
-            <div class="project-type">Final Project 1 • Web Dev</div>
+            <div class="project-type">Final Project 1 • Web Development</div>
             <h3>Toba &amp; Samosir MSME Information Website</h3>
             <p>
-              A Laravel-based web platform built to promote and centralize information on
-              local MSMEs—including restaurants, eateries, and craft/product shops—across
-              Toba and Samosir.
+              A Laravel-based web platform designed to centralize and promote local Micro, Small, and Medium Enterprises (MSMEs)—including restaurants, eateries, and craft/product shops—across Toba and Samosir.
               <br /><br />
-              <strong>My Role:</strong> Collaborated in a 3-member team on system analysis
-              &amp; database design, web implementation using Laravel 10 &amp; MySQL.
+              <strong>My Role:</strong> Collaborated in a 3-member team, contributing to system analysis (BPMN, Use Case), database design (ERD, CDM/PDM), and full-stack web implementation using Laravel 10 and MySQL. Involved in functional/non-functional testing using Selenium.
             </p>
             <div class="card-footer">
               <div class="tags">
@@ -781,7 +778,7 @@
                 <span class="tag">HTML &amp; CSS</span>
                 <span class="tag">Selenium</span>
               </div>
-              <a href="[PA1 GitHub Repo Link]" target="_blank" rel="noopener noreferrer" class="card-link">View Code &rarr;</a>
+              <a href="https://github.com/graceyesica/website-informasi-umkm-toba-samosir" target="_blank" rel="noopener noreferrer" class="card-link">View Details &rarr;</a>
             </div>
           </div>
         </article>
@@ -801,23 +798,25 @@
           </div>
 
           <div class="card-body">
-            <div class="project-type">Final Project 2 • IoT</div>
+            <div class="project-type">Final Project 2 • IoT &amp; Embedded Systems</div>
             <h3>NutriSync: Portable Soil Nutrient Measurement</h3>
             <p>
-              An offline-first portable IoT system measuring 7 soil parameters using an
-              RS485 NPK sensor, ESP32, and 16x2 I2C LCD.
+              An offline-first portable IoT system designed to measure 7 soil parameters (N, P, K, pH, Temp, Humidity, EC) in real-time, addressing the limitations of conventional laboratory testing for rural farmers. 
               <br /><br />
-              <strong>My Role (Project Leader):</strong> Led the 3-member team, managed
-              timelines, and oversaw end-to-end system testing.
+              The system uses an RS485 NPK sensor and ESP32 to display data on a 16x2 LCD, streams via BLE to a Flutter Android app for offline storage (SharedPreferences) and GPS tagging, and syncs through a Go REST API (PostgreSQL) to a Next.js web dashboard with Leaflet maps.
+               <br /><br />
+              <strong>My Role (Project Leader):</strong> Led the 3-member team, managed development timelines, and oversaw end-to-end system testing (hardware accuracy, BLE connectivity, REST API sync, and web dashboard functionality).
             </p>
             <div class="card-footer">
               <div class="tags">
-                <span class="tag">ESP32</span>
+                <span class="tag">ESP32 (C/C++)</span>
+                <span class="tag">RS485 Modbus</span>
                 <span class="tag">BLE &amp; Flutter</span>
                 <span class="tag">Go REST API</span>
-                <span class="tag">Next.js</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">Next.js &amp; Leaflet</span>
               </div>
-              <a href="[PA2 Documentation Link]" target="_blank" rel="noopener noreferrer" class="card-link">View Docs &rarr;</a>
+              <a href="https://github.com/graceyesica/perangkat-pengukur-unsur-hara-tanah-portabel" target="_blank" rel="noopener noreferrer" class="card-link">View Details &rarr;</a>
             </div>
           </div>
         </article>
@@ -951,7 +950,6 @@
         <div class="contact-links">
           <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=simanjuntakgraceyesica@gmail.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Email Me</a>
           <a href="https://www.linkedin.com/in/grace-yesica-simanjuntak-11667831b" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a>
-          <!-- TOMBOL GITHUB SUDAH DITAMBAHKAN KEMBALI DI SINI -->
           <a href="https://github.com/graceyesica" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
         </div>
       </div>
@@ -960,9 +958,107 @@
 
   <footer>
     <div class="container">
-      <p>&copy; 2026 Grace Yesica Simanjuntak. Built with HTML, CSS &amp; JavaScript.</p>
+      <p>&copy; 2026 Grace Yesica Simanjuntak Built with HTML, CSS &amp; JavaScript.</p>
     </div>
   </footer>
+ <!-- LIGHTBOX POPUP -->
+  <div id="lightbox" class="lightbox" aria-modal="true" role="dialog" aria-label="Image preview">
+    <button type="button" class="lightbox-close" aria-label="Close image preview">&times;</button>
+    <img id="lightbox-image" src="" alt="Preview" />
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </div>
 
-  <!-- LIGHTBOX POPUP -->
-  <div id="lightbox" class="lightbox" aria-modal="true" role="dialog" aria-label
+  <!-- JAVASCRIPT -->
+  <script>
+    // --- SCRIPT GALERI PROYEK ---
+    document.querySelectorAll('[data-gallery]').forEach((gallery) => {
+      const slides = gallery.querySelectorAll('.gallery-slides img');
+      const prevBtn = gallery.querySelector('.gallery-btn.prev');
+      const nextBtn = gallery.querySelector('.gallery-btn.next');
+      const counter = gallery.querySelector('.gallery-counter');
+      const dotsContainer = gallery.querySelector('.gallery-dots');
+
+      if (!slides.length || !prevBtn || !nextBtn || !counter || !dotsContainer) return;
+
+      let currentIndex = 0;
+      dotsContainer.innerHTML = '';
+
+      slides.forEach((_, index) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'gallery-dot';
+        dot.setAttribute('aria-label', `Go to image ${index + 1}`);
+        dot.addEventListener('click', () => showSlide(index));
+        dotsContainer.appendChild(dot);
+      });
+
+      const dots = dotsContainer.querySelectorAll('.gallery-dot');
+
+      function showSlide(index) {
+        currentIndex = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('active', i === currentIndex);
+        });
+
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('active', i === currentIndex);
+        });
+
+        counter.textContent = `${currentIndex + 1} / ${slides.length}`;
+      }
+
+      prevBtn.addEventListener('click', () => showSlide(currentIndex - 1));
+      nextBtn.addEventListener('click', () => showSlide(currentIndex + 1));
+
+      slides.forEach((slide) => {
+        slide.addEventListener('click', () => {
+          openLightbox(slide.src, slide.alt);
+        });
+      });
+
+      showSlide(0);
+    });
+
+    // --- SCRIPT LIGHTBOX (ZOOM GAMBAR) ---
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightbox-image');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxClose = document.querySelector('.lightbox-close');
+
+    function openLightbox(src, caption) {
+      lightboxImage.src = src;
+      lightboxImage.alt = caption || 'Image preview';
+      lightboxCaption.textContent = caption || '';
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden'; 
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = ''; 
+      lightboxImage.src = '';
+    }
+
+    document.querySelectorAll('.cert-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const imageSrc = card.getAttribute('data-lightbox-src');
+        const caption = card.getAttribute('data-lightbox-caption');
+        if (imageSrc) openLightbox(imageSrc, caption);
+      });
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && lightbox.classList.contains('open')) {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
